@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metolong Backpackers - Adventure Awaits in Lesotho</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-dark: #1b5e20;
+            --secondary: #ff9800;
+            --light: #f5f5f5;
+            --dark: #333;
+            --accent: #8d6e63;
+            --text: #424242;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f9f9f9; color: var(--text); line-height: 1.6; }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        section { padding: 80px 0; }
+        h1, h2, h3, h4 { margin-bottom: 20px; color: var(--primary-dark); }
+        h1 { font-size: 2.8rem; }
+        h2 { font-size: 2.2rem; text-align: center; margin-bottom: 50px; position: relative; }
+        h2:after { content: ''; position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background-color: var(--secondary); }
+        p { margin-bottom: 15px; }
+        .btn { display: inline-block; padding: 12px 30px; background-color: var(--primary); color: white; border: none; border-radius: 4px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; text-decoration: none; }
+        .btn:hover { background-color: var(--primary-dark); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .btn-secondary { background-color: var(--secondary); }
+        .btn-secondary:hover { background-color: #e68900; }
+        header { background-color: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: fixed; width: 100%; top: 0; z-index: 1000; }
+        .header-container { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; }
+        .logo { display: flex; align-items: center; }
+        .logo h1 { font-size: 1.8rem; margin: 0; color: var(--primary); }
+        .logo span { color: var(--secondary); }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a { text-decoration: none; color: var(--dark); font-weight: 500; transition: color 0.3s; }
+        nav ul li a:hover { color: var(--primary); }
+        .mobile-menu { display: none; font-size: 1.5rem; cursor: pointer; }
+        .hero { height: 100vh; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('hero.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; text-align: center; color: white; margin-top: 80px; }
+        .hero-content { max-width: 800px; margin: 0 auto; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; color: white; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; }
+
+        /* VIDEO SECTION */
+        .video-section { padding: 60px 0; background: #000; }
+        .video-container { position: relative; width: 100%; height: 0; padding-bottom: 56.25%; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .video-container video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+
+        .activities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .activity-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .activity-card:hover { transform: translateY(-10px); }
+        .activity-img { height: 200px; background-size: cover; background-position: center; }
+        .activity-content { padding: 20px; }
+        .activity-content h3 { margin-bottom: 10px; }
+        .activity-meta { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 0.9rem; color: #666; }
+        .accommodation { background-color: var(--light); }
+        .accommodation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .accommodation-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .accommodation-img { height: 200px; background-size: cover; background-position: center; }
+        .accommodation-content { padding: 20px; }
+        .accommodation-content h3 { margin-bottom: 10px; }
+        .accommodation-price { font-size: 1.2rem; font-weight: 600; color: var(--primary); margin-bottom: 15px; }
+        .booking { background-color: var(--light); }
+        .booking-container { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .booking-form { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem; }
+        .payment-options { margin: 20px 0; }
+        .payment-icons { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 10px; }
+        .payment-icon { display: flex; flex-direction: column; align-items: center; width: 70px; }
+        .payment-icon i { font-size: 2rem; color: #666; margin-bottom: 5px; }
+        .payment-icon span { font-size: 0.7rem; text-align: center; }
+
+        /* PAYMENT PAGE */
+        .payment-page { display: none; background: #f8f9fa; padding: 80px 0; }
+        .payment-container { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-width: 800px; margin: 0 auto; }
+        .payment-summary { background: #f0f0f0; padding: 20px; border-radius: 8px; margin-bottom: 30px; }
+        .payment-methods { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .payment-method { border: 2px solid #ddd; border-radius: 8px; padding: 15px; text-align: center; cursor: pointer; transition: all 0.3s; }
+        .payment-method:hover, .payment-method.active { border-color: var(--primary); background: #f0f8f0; }
+        .payment-method i { font-size: 2rem; margin-bottom: 10px; color: var(--primary); }
+        .payment-details { margin-top: 20px; padding: 20px; background: #f9f9f9; border-radius: 8px; display: none; }
+        .payment-details.active { display: block; }
+
+        /* SUCCESS MESSAGE */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px solid #c3e6cb;
+        }
+        .success-message.show { display: block; }
+
+        /* PAGE SPECIFIC */
+        .page-hero { height: 60vh; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; color: white; position: relative; }
+        .page-hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
+        .page-hero h1 { font-size: 3rem; position: relative; z-index: 1; }
+        .page-content { padding: 60px 0; }
+        .trail-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 40px; }
+        .trail-item { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .trail-img { height: 180px; background-size: cover; background-position: center; }
+        .trail-info { padding: 20px; }
+        .trail-info h3 { margin-bottom: 10px; color: var(--primary); }
+        .trail-meta { font-size: 0.9rem; color: #666; margin-bottom: 15px; }
+        .trail-meta i { margin-right: 5px; }
+        .equipment-list { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin: 40px 0; }
+        .equipment-list h3 { margin-bottom: 15px; color: var(--primary); }
+        .equipment-list ul { list-style: none; }
+        .equipment-list li { padding: 8px 0; border-bottom: 1px solid #eee; }
+        .equipment-list li:last-child { border-bottom: none; }
+        .map-placeholder { height: 300px; background: #ddd; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #666; margin: 40px 0; }
+
+        @media (max-width: 992px) { .booking-container { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) {
+            nav ul { display: none; position: absolute; top: 80px; left: 0; width: 100%; background: white; flex-direction: column; padding: 20px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+            nav ul.show { display: flex; }
+            nav ul li { margin: 10px 0; }
+            .mobile-menu { display: block; }
+            .hero h1 { font-size: 2.5rem; }
+            section { padding: 60px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <h1>Metolong <span>Backpackers</span></h1>
+            </div>
+            <nav>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#activities">Activities</a></li>
+                    <li><a href="#accommodation">Accommodation</a></li>
+                    <li><a href="#booking">Book Now</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Adventure Awaits at Metolong</h1>
+            <p>Experience the breathtaking beauty of Lesotho's landscape with comfortable accommodation, local cuisine, and exciting outdoor activities.</p>
+            <a href="#booking" class="btn">Book Your Adventure</a>
+        </div>
+    </section>
+
+    <!-- VIDEO SECTION -->
+    <section class="video-section">
+        <div class="container">
+            <h2 style="color: white; text-align: center;">Explore Metolong in Motion</h2>
+            <div class="video-container">
+                <video autoplay muted loop playsinline>
+                    <source src="vedio.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities -->
+    <section id="activities">
+        <div class="container">
+            <h2>Adventure Activities</h2>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="activity-img" style="background-image: url('w.jpg');"></div>
+                    <div class="activity-content">
+                        <h3>Hiking Trails</h3>
+                        <div class="activity-meta">
+                            <span><i class="fas fa-clock"></i> 2-6 hours</span>
+                            <span><i class="fas fa-mountain"></i> Moderate to Difficult</span>
+                        </div>
+                        <p>Explore scenic trails around Metolong Dam with breathtaking views.</p>
+                        <a href="#" class="btn" data-activity="hiking">View Trails</a>
+                    </div>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-img" style="background-image: url('dam.jpg');"></div>
+                    <div class="activity-content">
+                        <h3>Kayaking</h3>
+                        <div class="activity-meta">
+                            <span><i class="fas fa-clock"></i> 1-3 hours</span>
+                            <span><i class="fas fa-water"></i> All Levels</span>
+                        </div>
+                        <p>Paddle through the calm waters of Metolong Dam.</p>
+                        <a href="#" class="btn" data-activity="kayaking">Book Kayaking</a>
+                    </div>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-img" style="background-image: url('camp.jpg');"></div>
+                    <div class="activity-content">
+                        <h3>Camping</h3>
+                        <div class="activity-meta">
+                            <span><i class="fas fa-clock"></i> Overnight</span>
+                            <span><i class="fas fa-campground"></i> Family Friendly</span>
+                        </div>
+                        <p>Experience the great outdoors with our well-maintained campsites.</p>
+                        <a href="#" class="btn" data-activity="camping">View Campsites</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accommodation -->
+    <section id="accommodation" class="accommodation">
+        <div class="container">
+            <h2>Accommodation Options</h2>
+            <div class="accommodation-grid">
+                <div class="accommodation-card">
+                    <div class="accommodation-img" style="background-image: url('hut.jpg');"></div>
+                    <div class="accommodation-content">
+                        <h3>Dormitory Rooms</h3>
+                        <div class="accommodation-price">From LSL 250 / night</div>
+                        <p>Comfortable shared accommodation perfect for solo travelers.</p>
+                        <a href="#booking" class="btn">Book Now</a>
+                    </div>
+                </div>
+                <div class="accommodation-card">
+                    <div class="accommodation-img" style="background-image: url('hero.jpg');"></div>
+                    <div class="accommodation-content">
+                        <h3>Private Rooms</h3>
+                        <div class="accommodation-price">From LSL 500 / night</div>
+                        <p>Private rooms with ensuite bathrooms.</p>
+                        <a href="#booking" class="btn">Book Now</a>
+                    </div>
+                </div>
+                <div class="accommodation-card">
+                    <div class="accommodation-img" style="background-image: url('camp.jpg');"></div>
+                    <div class="accommodation-content">
+                        <h3>Campsites</h3>
+                        <div class="accommodation-price">From LSL 100 / night</div>
+                        <p>Beautiful campsites with stunning views.</p>
+                        <a href="#booking" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking -->
+    <section class="booking" id="booking">
+        <div class="container">
+            <h2>Book Your Adventure</h2>
+            <div class="booking-container">
+                <div>
+                    <h3>Plan Your Stay</h3>
+                    <p>Book your accommodation and activities in one place.</p>
+                    <div class="payment-options">
+                        <h4>We Accept:</h4>
+                        <div class="payment-icons">
+                            <div class="payment-icon"><i class="fas fa-mobile-alt"></i><span>M-Pesa</span></div>
+                            <div class="payment-icon"><i class="fab fa-cc-visa"></i><span>Visa</span></div>
+                            <div class="payment-icon"><i class="fab fa-cc-mastercard"></i><span>MasterCard</span></div>
+                            <div class="payment-icon"><i class="fab fa-cc-paypal"></i><span>PayPal</span></div>
+                            <div class="payment-icon"><i class="fas fa-credit-card"></i><span>PayFast</span></div>
+                            <div class="payment-icon"><i class="fas fa-university"></i><span>Bank</span></div>
+                            <div class="payment-icon"><i class="fas fa-money-bill-wave"></i><span>Cash</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="booking-form">
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label for="checkin">Check-in Date</label>
+                            <input type="date" id="checkin" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout">Check-out Date</label>
+                            <input type="date" id="checkout" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Number of Guests</label>
+                            <select id="guests" required>
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="5+">5+ Guests</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="accommodation">Accommodation Type</label>
+                            <select id="accommodation" required>
+                                <option value="">Choose accommodation</option>
+                                <option value="dorm">Dormitory Bed</option>
+                                <option value="private">Private Room</option>
+                                <option value="camping">Campsite</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="activity">Select Activity</label>
+                            <select id="activity" required>
+                                <option value="">Choose an activity</option>
+                                <option value="hiking">Hiking</option>
+                                <option value="kayaking">Kayaking</option>
+                                <option value="camping">Camping</option>
+                                <option value="all">All Activities</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-secondary">Check Availability</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAYMENT PAGE -->
+    <section class="payment-page" id="payment">
+        <div class="container">
+            <div class="payment-container">
+                <h2>Complete Your Payment</h2>
+                <div class="payment-summary" id="paymentSummary">
+                    <p><strong>Activity:</strong> <span id="summaryActivity"></span></p>
+                    <p><strong>Dates:</strong> <span id="summaryDates"></span></p>
+                    <p><strong>Guests:</strong> <span id="summaryGuests"></span></p>
+                    <p><strong>Total Amount:</strong> <span id="summaryAmount">LSL 1,250</span></p>
+                </div>
+
+                <h3>Select Payment Method</h3>
+                <div class="payment-methods">
+                    <div class="payment-method active" data-method="mpesa">
+                        <i class="fas fa-mobile-alt"></i>
+                        <div>M-Pesa Lesotho</div>
+                    </div>
+                    <div class="payment-method" data-method="visa">
+                        <i class="fab fa-cc-visa"></i>
+                        <div>Visa</div>
+                    </div>
+                    <div class="payment-method" data-method="mastercard">
+                        <i class="fab fa-cc-mastercard"></i>
+                        <div>MasterCard</div>
+                    </div>
+                    <div class="payment-method" data-method="paypal">
+                        <i class="fab fa-cc-paypal"></i>
+                        <div>PayPal</div>
+                    </div>
+                    <div class="payment-method" data-method="payfast">
+                        <i class="fas fa-credit-card"></i>
+                        <div>PayFast</div>
+                    </div>
+                    <div class="payment-method" data-method="bank">
+                        <i class="fas fa-university"></i>
+                        <div>Bank Transfer</div>
+                    </div>
+                    <div class="payment-method" data-method="cash">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <div>Cash on Arrival</div>
+                    </div>
+                </div>
+
+                <!-- SUCCESS MESSAGE -->
+                <div id="successMessage" class="success-message">
+                    <h3>Payment Successful!</h3>
+                    <p>Your booking has been confirmed. A confirmation email has been sent to you.</p>
+                    <p><strong>Booking Reference:</strong> <span id="bookingRef">MTLG-2025-001</span></p>
+                    <a href="#" class="btn" onclick="showPage('home')">Back to Home</a>
+                </div>
+
+                <!-- M-Pesa Form -->
+                <div id="mpesaDetails" class="payment-details active">
+                    <h4>M-Pesa Lesotho</h4>
+                    <p><strong>Pay to:</strong> 58882829 (Metolong Backpackers)</p>
+                    <p><strong>Amount:</strong> LSL 1,250</p>
+                    <p><strong>Reference:</strong> <span id="mpesaRef">MTLG-2025-001</span></p>
+                    <div class="form-group">
+                        <label>M-Pesa Phone Number</label>
+                        <input type="tel" placeholder="e.g. 58882829" required>
+                    </div>
+                    <button class="btn" onclick="confirmPayment('M-Pesa')">I Have Paid</button>
+                </div>
+
+                <!-- Visa Form -->
+                <div id="visaDetails" class="payment-details">
+                    <h4>Pay with Visa</h4>
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" placeholder="1234 5678 9012 3456" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" placeholder="MM/YY" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" placeholder="123" required>
+                    </div>
+                    <button class="btn btn-secondary" onclick="confirmPayment('Visa')">Pay with Visa</button>
+                </div>
+
+                <!-- MasterCard Form -->
+                <div id="mastercardDetails" class="payment-details">
+                    <h4>Pay with MasterCard</h4>
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" placeholder="1234 5678 9012 3456" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" placeholder="MM/YY" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" placeholder="123" required>
+                    </div>
+                    <button class="btn btn-secondary" onclick="confirmPayment('MasterCard')">Pay with MasterCard</button>
+                </div>
+
+                <!-- PayPal Form -->
+                <div id="paypalDetails" class="payment-details">
+                    <h4>Pay with PayPal</h4>
+                    <p>You will be redirected to PayPal to complete the payment.</p>
+                    <button class="btn btn-secondary" onclick="confirmPayment('PayPal')">Continue to PayPal</button>
+                </div>
+
+                <!-- PayFast Form -->
+                <div id="payfastDetails" class="payment-details">
+                    <h4>Pay with PayFast</h4>
+                    <p>Secure payment via PayFast gateway.</p>
+                    <button class="btn btn-secondary" onclick="confirmPayment('PayFast')">Pay with PayFast</button>
+                </div>
+
+                <!-- Bank Transfer Form -->
+                <div id="bankDetails" class="payment-details">
+                    <h4>Bank Transfer</h4>
+                    <p><strong>Bank:</strong> Standard Lesotho Bank</p>
+                    <p><strong>Account:</strong> Metolong Backpackers Ltd</p>
+                    <p><strong>Acc No:</strong> 908000123456</p>
+                    <p><strong>Branch:</strong> Maseru</p>
+                    <p><strong>Reference:</strong> <span id="bankRef">MTLG-2025-001</span></p>
+                    <div class="form-group">
+                        <label>Proof of Payment (Email)</label>
+                        <input type="email" placeholder="your@email.com" required>
+                    </div>
+                    <button class="btn" onclick="confirmPayment('Bank Transfer')">Email Proof</button>
+                </div>
+
+                <!-- Cash Form -->
+                <div id="cashDetails" class="payment-details">
+                    <h4>Cash on Arrival (Local Only)</h4>
+                    <p>Pay in LSL upon check-in at reception.</p>
+                    <p><strong>Booking will be held for 24 hours.</strong></p>
+                    <button class="btn" onclick="confirmPayment('Cash')">Confirm Booking</button>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="#" onclick="showPage('booking')" class="btn">Back to Booking</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HIKING PAGE -->
+    <div id="hiking" style="display:none;">
+        <div class="page-hero" style="background-image: url('w.jpg');">
+            <h1>Hiking Trails at Metolong</h1>
+        </div>
+        <div class="container page-content">
+            <p class="text-center">Discover the magic of Lesotho's highlands with our expertly guided hiking trails.</p>
+            <h2>Our Featured Trails</h2>
+            <div class="trail-list">
+                <div class="trail-item">
+                    <div class="trail-img" style="background-image: url('w.jpg');"></div>
+                    <div class="trail-info">
+                        <h3>Maluti Sunrise Trail</h3>
+                        <div class="trail-meta">
+                            <span><i class="fas fa-clock"></i> 3 hours</span>
+                            <span><i class="fas fa-mountain"></i> Moderate</span>
+                            <span><i class="fas fa-users"></i> 2-8 people</span>
+                        </div>
+                        <p>A scenic morning hike to catch the sunrise over the dam.</p>
+                        <a href="#" class="btn" data-activity="hiking">Book This Trail</a>
+                    </div>
+                </div>
+                <div class="trail-item">
+                    <div class="trail-img" style="background-image: url('hero.jpg');"></div>
+                    <div class="trail-info">
+                        <h3>Thaba-Putsoa Challenge</h3>
+                        <div class="trail-meta">
+                            <span><i class="fas fa-clock"></i> 6 hours</span>
+                            <span><i class="fas fa-mountain"></i> Difficult</span>
+                            <span><i class="fas fa-users"></i> 4-6 people</span>
+                        </div>
+                        <p>Conquer the highest peak in the area with panoramic views.</p>
+                        <a href="#" class="btn" data-activity="hiking">Book This Trail</a>
+                    </div>
+                </div>
+                <div class="trail-item">
+                    <div class="trail-img" style="background-image: url('dam.jpg');"></div>
+                    <div class="trail-info">
+                        <h3>Dam Loop Family Walk</h3>
+                        <div class="trail-meta">
+                            <span><i class="fas fa-clock"></i> 2 hours</span>
+                            <span><i class="fas fa-mountain"></i> Easy</span>
+                            <span><i class="fas fa-users"></i> Unlimited</span>
+                        </div>
+                        <p>A relaxed walk around the dam with bird watching.</p>
+                        <a href="#" class="btn" data-activity="hiking">Book This Trail</a>
+                    </div>
+                </div>
+            </div>
+            <div class="equipment-list">
+                <h3>What's Included</h3>
+                <ul>
+                    <li>Professional local guide</li>
+                    <li>Bottled water and snacks</li>
+                    <li>Walking poles (on request)</li>
+                    <li>First aid kit</li>
+                    <li>Transport to trailhead</li>
+                </ul>
+            </div>
+            <div class="map-placeholder">Interactive Trail Map Coming Soon</div>
+            <div style="text-align: center;">
+                <a href="#" onclick="history.back()" class="btn">Back to Activities</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- KAYAKING PAGE -->
+    <div id="kayaking" style="display:none;">
+        <div class="page-hero" style="background-image: url('dam.jpg');">
+            <h1>Kayaking on Metolong Dam</h1>
+        </div>
+        <div class="container page-content">
+            <p class="text-center">Glide across the mirror-like waters of Metolong Dam.</p>
+            <h2>Kayaking Options</h2>
+            <div class="trail-list">
+                <div class="trail-item">
+                    <div class="trail-img" style="background-image: url('dam.jpg');"></div>
+                    <div class="trail-info">
+                        <h3>Sunrise Paddle</h3>
+                        <div class="trail-meta">
+                            <span><i class="fas fa-clock"></i> 2 hours</span>
+                            <span><i class="fas fa-water"></i> All Levels</span>
+                            <span><i class="fas fa-sun"></i> 5:30 AM</span>
+                        </div>
+                        <p>Experience the dam at its most magical.</p>
+                        <a href="#" class="btn" data-activity="kayaking">Book Sunrise</a>
+                    </div>
+                </div>
+                <div class="trail-item">
+                    <div class="trail-img" style="background-image: url('hero.jpg');"></div>
+                    <div class="trail-info">
+                        <h3>Full-Day Explorer</h3>
+                        <div class="trail-meta">
+                            <span><i class="fas fa-clock"></i> 6 hours</span>
+                            <span><i class="fas fa-water"></i> Intermediate</span>
+                        </div>
+                        <p>Paddle to hidden coves and enjoy a riverside picnic.</p>
+                        <a href="#" class="btn" data-activity="kayaking">Book Full Day</a>
+                    </div>
+                </div>
+                <div class="trail-item">
+                    <div class="trail-img" style="background-image: url('camp.jpg');"></div>
+                    <div class="trail-info">
+                        <h3>Family Fun Session</h3>
+                        <div class="trail-meta">
+                            <span><i class="fas fa-clock"></i> 1.5 hours</span>
+                            <span><i class="fas fa-water"></i> Beginner</span>
+                        </div>
+                        <p>Learn basic paddling skills in calm waters.</p>
+                        <a href="#" class="btn" data-activity="kayaking">Book Family</a>
+                    </div>
+                </div>
+            </div>
+            <div class="equipment-list">
+                <h3>Equipment Provided</h3>
+                <ul>
+                    <li>Single or double kayak</li>
+                    <li>Paddle and life jacket</li>
+                    <li>Dry bag for belongings</li>
+                    <li>Waterproof phone case</li>
+                    <li>Safety briefing</li>
+                </ul>
+            </div>
+            <div class="map-placeholder">Kayaking Zones & Launch Points</div>
+            <div style="text-align: center;">
+                <a href="#" onclick="history.back()" class="btn">Back to Activities</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CAMPING PAGE -->
+    <div id="camping" style="display:none;">
+        <div class="page-hero" style="background-image: url('camp.jpg');">
+            <h1>Camping Under the Stars</h1>
+        </div>
+        <div class="container page-content">
+            <p class="text-center">Fall asleep to the sound of gentle waves and wake up to mountain views.</p>
+            <h2>Campsite Options</h2>
+            <div class="trail-list">
+                <div class="trail-item">
+                    <div class="trail-img" style="background-image: url('camp.jpg');"></div>
+                    <div class="trail-info">
+                        <h3>Lakeside Premium</h3>
+                        <div class="trail-meta">
+                            <span><i class="fas fa-tent"></i> 4 sites</span>
+                            <span><i class="fas fa-car"></i> Vehicle access</span>
+                            <span><i class="fas fa-fire"></i> Braai area</span>
+                        </div>
+                        <p>Prime waterfront location with private fire pit.</p>
+                        <a href="#" class="btn" data-activity="camping">Book Premium</a>
+                    </div>
+                </div>
+                <div class="trail-item">
+                    <div class="trail-img" style="background-image: url('hero.jpg');"></div>
+                    <div class="trail-info">
+                        <h3>Family Meadow</h3>
+                        <div class="trail-meta">
+                            <span><i class="fas fa-tent"></i> 8 sites</span>
+                            <span><i class="fas fa-users"></i> Up to 6 people</span>
+                        </div>
+                        <p>Spacious grassy area with playground nearby.</p>
+                        <a href="#" class="btn" data-activity="camping">Book Family</a>
+                    </div>
+                </div>
+                <div class="trail-item">
+                    <div class="trail-img" style="background-image: url('hut.jpg');"></div>
+                    <div class="trail-info">
+                        <h3>Backpacker Zone</h3>
+                        <div class="trail-meta">
+                            <span><i class="fas fa-tent"></i> 12 sites</span>
+                            <span><i class="fas fa-hiking"></i> Walk-in only</span>
+                        </div>
+                        <p>Secluded area for tents only. Best value camping.</p>
+                        <a href="#" class="btn" data-activity="camping">Book Budget</a>
+                    </div>
+                </div>
+            </div>
+            <div class="equipment-list">
+                <h3>Facilities & Rentals</h3>
+                <ul>
+                    <li>Clean ablution blocks with hot showers</li>
+                    <li>Communal kitchen and braai areas</li>
+                    <li>Tent rental (2-4 person): LSL 150/night</li>
+                    <li>Sleeping bag & mat: LSL 50/night</li>
+                    <li>Firewood bundles: LSL 30</li>
+                </ul>
+            </div>
+            <div class="map-placeholder">Campsite Layout & Facilities Map</div>
+            <div style="text-align: center;">
+                <a href="#" onclick="history.back()" class="btn">Back to Activities</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact" style="background: var(--dark); color: white; padding: 60px 0 30px; margin-top: 80px;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px;">
+                <div>
+                    <h3 style="color: white;">Contact Us</h3>
+                    <p><i class="fas fa-phone"></i> Tel: 58882829 | 62008181</p>
+                    <p><i class="fas fa-envelope"></i> info@metolongbackpackers.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Metolong Dam, Lesotho</p>
+                </div>
+                <div>
+                    <h3 style="color: white;">Quick Links</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#home" style="color: #ccc; text-decoration: none;">Home</a></li>
+                        <li><a href="#activities" style="color: #ccc; text-decoration: none;">Activities</a></li>
+                        <li><a href="#booking" style="color: #ccc; text-decoration: none;">Book Now</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 50px; color: #aaa;">&copy; 2025 Metolong Backpackers. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu
+        document.querySelector('.mobile-menu').addEventListener('click', () => {
+            document.querySelector('nav ul').classList.toggle('show');
+        });
+
+        // Show Page Function
+        function showPage(pageId) {
+            document.querySelectorAll('section, div[id]').forEach(el => el.style.display = 'none');
+            const target = document.getElementById(pageId);
+            if (target) target.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.querySelector('nav ul').classList.remove('show');
+        }
+
+        // Booking → Payment Flow
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            const guests = document.getElementById('guests').value;
+            const activity = document.getElementById('activity').value;
+
+            showPage('payment');
+
+            document.getElementById('summaryActivity').textContent = activity.charAt(0).toUpperCase() + activity.slice(1);
+            document.getElementById('summaryDates').textContent = checkin + ' to ' + checkout;
+            document.getElementById('summaryGuests').textContent = guests;
+
+            const ref = 'MTLG-' + new Date().getFullYear() + '-' + Math.floor(Math.random() * 999).toString().padStart(3, '0');
+            document.getElementById('mpesaRef').textContent = ref;
+            document.getElementById('bankRef').textContent = ref;
+            document.getElementById('bookingRef').textContent = ref;
+        });
+
+        // Payment Method Switch
+        document.querySelectorAll('.payment-method').forEach(m => {
+            m.addEventListener('click', function() {
+                document.querySelectorAll('.payment-method').forEach(x => x.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelectorAll('.payment-details').forEach(d => d.classList.remove('active'));
+                document.getElementById(this.dataset.method + 'Details').classList.add('active');
+            });
+        });
+
+        // Book Buttons → Booking + Auto-fill
+        document.querySelectorAll('.btn[data-activity]').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const activity = this.dataset.activity;
+                document.querySelectorAll('section, div[id]').forEach(el => el.style.display = 'none');
+                document.querySelectorAll('section').forEach(el => el.style.display = 'block');
+                document.getElementById('booking').style.display = 'block';
+                document.getElementById('activity').value = activity;
+                window.scrollTo({ top: document.getElementById('booking').offsetTop - 80, behavior: 'smooth' });
+            });
+        });
+
+        // Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                const id = this.getAttribute('href').substring(1);
+                const target = document.getElementById(id);
+                if (target && (target.tagName === 'DIV' || id === 'payment')) {
+                    e.preventDefault();
+                    showPage(id);
+                } else if (target && target.tagName === 'SECTION') {
+                    e.preventDefault();
+                    window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+                    document.querySelector('nav ul').classList.remove('show');
+                }
+            });
+        });
+
+        // Confirm Payment → Show Success
+        function confirmPayment(method) {
+            document.querySelectorAll('.payment-details, .payment-methods, h3').forEach(el => el.style.display = 'none');
+            document.getElementById('successMessage').classList.add('show');
+        }
+
+        // Set min date
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('checkin').setAttribute('min', today);
+        document.getElementById('checkin').addEventListener('change', function() {
+            document.getElementById('checkout').setAttribute('min', this.value);
+        });
+    </script>
+</body>
+</html>
